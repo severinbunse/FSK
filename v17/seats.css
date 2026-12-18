@@ -1,0 +1,925 @@
+@import url('seat-head.css');
+
+/* Every page is built the same way: the screen (blue panel) with the page name,
+   the content, then rows of two cinema seats. The bottom three rows hold the
+   pages and stay at the bottom of the screen (Impressum and Datenschutz are
+   linked from Kontakt). When the page is shorter than
+   the screen, rows of empty seats fill the space above them; when it is longer
+   there are none, and the page scrolls behind the six pages.
+   Used together with seats.js. */
+
+:root {
+    --seat-radius: 20px;
+    --seat-line: 1.5px;
+    /* seats in a row: two on a phone; on a wider screen seats.js adds more,
+       so each stays about as long as on a phone */
+    --cols: 2;
+    --seat-length: 240px;
+    /* the rows with the six pages, on every page */
+    --row: 48px;
+    /* the lines of a list of films (showtimes, Heute): three quarters of a
+       row, so every four films fill exactly three rows */
+    --row-list: calc(var(--row) * 3 / 4);
+    /* how many rows of pages at the bottom */
+    --menu-rows: 3;
+    /* under the last row: nothing, or on the iPhone without Safari's bars,
+       enough to reach just into its space for the home bar (the words stay
+       clear of it) */
+    --seats-bottom: max(0px, calc(env(safe-area-inset-bottom) - 16px));
+    /* space above every divider: between films, parts and headings */
+    --divider-gap: 36px;
+}
+
+/* The whole page scrolls, so on the iPhone it goes on behind Safari's bars
+   and they can shrink out of the way */
+body {
+    box-sizing: border-box;
+    /* no margin above the screen (only, on the iPhone, clear of the notch
+       when there is one); at the end, room for the six pages so nothing
+       stays hidden behind them */
+    padding: env(safe-area-inset-top) var(--side) calc(var(--menu-rows) * var(--row) + var(--seats-bottom));
+}
+
+/* the margin at the sides */
+:root {
+    --side: 3vw;
+}
+
+/* on a desktop, the margin above the screen and at the sides is as wide
+   as the space under the words of the last row (a word sits in the middle
+   of its row, see --word-middle) */
+@media (min-width: 768px) {
+    :root {
+        --side: calc((var(--row) - var(--size) * 0.7 - var(--seat-line)) / 2);
+    }
+
+    body {
+        padding-top: var(--side);
+    }
+
+    /* under the screen, always this many rows (with the pages at the
+       bottom); the screen takes the rest (seats.js) */
+    :root {
+        --rows: 4;
+    }
+
+    /* shorter seats than on a phone, so more of them in a row (8 on a
+       laptop); the head's size goes with them (seats.js) */
+    :root {
+        --seat-length: 180px;
+    }
+
+    /* all type 16 on a desktop (on Bringhurst's scale: 6, 7, 8, 9, 10, 11,
+       12, 14, 16, 18, 21, 24, 36, 48, 60, 72) */
+    :root {
+        --size: 16px;
+    }
+
+    /* the pages shown in the screen (Vorschau, Kino, ...) have one row less */
+    :root:has(main.in-screen) {
+        --rows: 3;
+    }
+}
+
+/* the screen: blue panel with the page name in white,
+   or on the homepage the logo; the same size on every page, so the
+   rows of seats under it are in the same place on every page */
+h1.screen {
+    position: relative;
+    aspect-ratio: 3 / 1;
+    /* its bottom edge goes behind the first row of seats */
+    margin: 0 0 calc(-1 * var(--screen-under));
+    /* (the screen in the colour of the lines, unless the version sets
+       another, --screen in style.css) */
+    background: var(--screen, var(--fg));
+    /* (the colour of what's written on the screen: white, unless the
+       version sets another, style.css) */
+    color: var(--on-screen, white);
+    font-size: var(--size);
+    line-height: var(--leading-menu);
+    font-weight: normal;
+    text-align: center;
+}
+
+.screen a {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* the other pages are set like the credits of a film: everything under
+   the screen centred */
+.page main {
+    text-align: center;
+}
+
+.page main .text ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+/* the logo file is white with its black shadow already in it (a version
+   with a light screen turns it round, --logo-filter in style.css) */
+.screen img {
+    filter: var(--logo-filter, none);
+    position: absolute;
+    left: 6%;
+    top: 11%;
+    height: 78%;
+    width: auto;
+}
+
+/* --- the seats --- */
+
+.seat-rows {
+    display: grid;
+    /* seats of equal length, however long the words in them */
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: var(--row);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* one seat (in a row of seats, or anything else with class="seat"):
+   a line over the top that stops right after the rounded
+   corners */
+.seat-rows li,
+.seat {
+    position: relative;
+    isolation: isolate;
+    /* the seat is solid under its line, so whatever is behind it (the
+       bottom of the screen) is hidden; only the corners above the curves
+       let it show */
+    background: var(--bg);
+    border-radius: var(--seat-radius) var(--seat-radius) 0 0;
+}
+
+/* --- the screen behind the first row of seats ---
+   the screen reaches this far down behind the first row; a page that
+   starts with text instead of seats keeps its text clear of it */
+:root {
+    --screen-under: var(--seat-radius);
+}
+
+.page main > .text:first-child {
+    padding-top: var(--screen-under);
+}
+
+.page main > .text:first-child > .divider:first-child {
+    margin-top: calc(-1 * var(--screen-under));
+}
+
+/* the two seats in a row overlap by one line width, so their inner ends
+   meet and the two curves share one line in the middle */
+.seat-rows li.right,
+.seat.right {
+    margin-left: calc(-1 * var(--seat-line));
+}
+
+.seat-rows li::before,
+.seat-rows li::after,
+.seat::before,
+.seat::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border: var(--seat-line) solid var(--fg);
+    border-bottom: 0;
+    border-radius: var(--seat-radius) var(--seat-radius) 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, black var(--seat-radius), transparent var(--seat-radius));
+    mask-image: linear-gradient(to bottom, black var(--seat-radius), transparent var(--seat-radius));
+    pointer-events: none;
+}
+
+/* no shadow or outline under the lines in this version */
+.seat-rows li::after,
+.seat::after {
+    display: none;
+}
+
+/* the empty rows keep at least this space from the content above
+   (seats.js adds what's left over when the rows don't fill it exactly) */
+.filler {
+    margin-top: 12px;
+    grid-auto-rows: var(--row);
+}
+
+/* --- someone in the audience (added to some empty seats by seats.js) ---
+   a head over the back of the seat, in the middle between it and the
+   third seat in front: the same gap over the top of the head as under
+   the shoulders (--head tall; seats.js reads it too). It covers the rows
+   in front. The drawing is two images: the inside, in the background
+   colour, and the lines, in the colour of the seats. Some look the other
+   way (.flip) */
+:root {
+    --head: 120px;
+    /* the space between the back of the seat and the line of the third
+       seat in front, and how far the drawing is lifted to sit in its
+       middle (the drawing fills 209 of its 217 pixels, 4 at each end
+       are empty) */
+    --head-space: calc(3 * var(--row) - var(--seat-line));
+    --head-lift: calc((var(--head-space) - var(--head) * 209 / 217) / 2 - var(--head) * 4 / 217);
+}
+
+.head {
+    position: absolute;
+    left: 50%;
+    /* sitting in the seat, seen from behind: the drawing goes down behind
+       the line of its seat (the back of the seat, in front of them), and
+       is cut off there, as in the Gracie Films logo */
+    --sink: calc(var(--head) * 0.07);
+    bottom: calc(100% - var(--sink));
+    clip-path: inset(-50% -50% calc(var(--sink) + var(--seat-line) / 2) -50%);
+    height: var(--head);
+    aspect-ratio: 261 / 217;
+    transform: translateX(-50%);
+    /* (no outline in the page colour around the lines; to bring one back,
+       so the seat lines behind stop short of it:
+       filter: drop-shadow(1.5px 0 0 var(--bg)) drop-shadow(-1.5px 0 0 var(--bg))
+           drop-shadow(0 1.5px 0 var(--bg)) drop-shadow(0 -1.5px 0 var(--bg)); ) */
+    pointer-events: none;
+}
+
+.head::before,
+.head::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    -webkit-mask: var(--head-fill) center / 100% 100% no-repeat;
+    mask: var(--head-fill) center / 100% 100% no-repeat;
+}
+
+.head::after {
+    background: var(--fg);
+    -webkit-mask-image: var(--head-lines);
+    mask-image: var(--head-lines);
+}
+
+/* (the drawing turns, its shadow stays bottom right) */
+.head.flip::before,
+.head.flip::after {
+    transform: scaleX(-1);
+}
+
+/* the seat someone sits in: its line stays whole, in front of them (it
+   is masked like the others, to its top) */
+:is(.filler, .seats) li:has(.head),
+.seat:has(.head) {
+    --w: calc(var(--head) * 261 / 217);
+}
+
+:is(.filler, .seats) li:has(.head)::before,
+:is(.filler, .seats) li:has(.head)::after,
+.seat:has(.head)::before,
+.seat:has(.head)::after {
+    --dashes: linear-gradient(black, black);
+    -webkit-mask-image: linear-gradient(to bottom, black var(--seat-radius), transparent var(--seat-radius)), var(--dashes);
+    mask-image: linear-gradient(to bottom, black var(--seat-radius), transparent var(--seat-radius)), var(--dashes);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+
+/* the six pages, fixed at the bottom; the page scrolls away behind them */
+.seats {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    padding: 0 var(--side) var(--seats-bottom);
+    /* covers what scrolls behind, except above the rounded corners */
+    background: linear-gradient(to bottom, transparent var(--seat-radius), var(--bg) var(--seat-radius));
+}
+
+.seats li {
+    background: var(--bg);
+    border-radius: var(--seat-radius) var(--seat-radius) 0 0;
+}
+
+/* the black inside of a seat stops at the inner edge of its line, so none
+   of it peeks out past the line where the seats cover the screen (Safari
+   draws the line a little soft): a clear border as wide as the line, the
+   black only inside it, and the line moved back out over that border */
+.seat-rows li,
+.seat,
+.seats li {
+    /* (the border inside the seat's size, so the seats stay as tall and
+       wide as before and keep to the rows) */
+    box-sizing: border-box;
+    border: var(--seat-line) solid transparent;
+    border-bottom: 0;
+    background-clip: padding-box;
+}
+
+.seat-rows li::before,
+.seat::before {
+    inset: calc(-1 * var(--seat-line)) calc(-1 * var(--seat-line)) 0;
+}
+
+/* the word fills the seat, so the whole seat can be tapped; it sits
+   optically centred under the seat line */
+.seats a {
+    display: block;
+    height: 100%;
+    box-sizing: border-box;
+    padding-top: calc((var(--row) - var(--word-middle) + var(--seat-line)) / 2);
+    font-size: var(--size);
+    line-height: var(--leading-menu);
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* on each page, its own seat reads Home */
+.seats a.home {
+    font-style: italic;
+}
+
+/* --- seats that open things (class="opens") ---
+   sections become seats, two in a row; a section opens under its row */
+
+.opens {
+    display: grid;
+    /* seats of equal length, however long the words in them */
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+
+.opens .seat {
+    height: var(--row);
+}
+
+.opens .seat button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    /* (a button centres its word in the space left under the padding, so
+       the padding below takes up all of that space: the word then sits
+       exactly where it does in the seats at the bottom) */
+    padding: calc((var(--row) - var(--word-middle) + var(--seat-line)) / 2) 0
+        calc(var(--row) - (var(--row) - var(--word-middle) + var(--seat-line)) / 2 - var(--leading-menu) * 1em);
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--size);
+    line-height: var(--leading-menu);
+    text-shadow: inherit;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* the open one is in italics, like the Home seat */
+.opens .seat.open button {
+    font-style: italic;
+}
+
+/* an open section is made whole rows tall by seats.js, so the seats after it
+   stay in line with the pages at the bottom */
+.opens > section,
+.opens > article {
+    grid-column: 1 / -1;
+    display: none;
+    box-sizing: border-box;
+    /* at least this much space under what's in it */
+    padding: 4px 0 12px;
+}
+
+.opens > .open {
+    display: block;
+}
+
+/* --- a pair of seats as a divider (class="divider") ---
+   used the way a line would be: above each film on Vorschau, each part of
+   Kino and Tickets, each heading on Impressum and Datenschutz, and the text
+   on Kontakt and Schafsuche; what follows starts just under the curves */
+
+/* (a row of seats like the others, seats.js puts in as many as fit) */
+.divider {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    align-items: start;
+    height: calc(var(--seat-radius) + var(--seat-line) + 8px);
+}
+
+.divider .seat {
+    height: var(--seat-radius);
+}
+
+/* (the seats meet half a line width past their middle) */
+.divider .seat:not(:last-child) {
+    margin-right: calc(var(--seat-line) / -2);
+}
+
+.divider .seat.right {
+    margin-left: calc(var(--seat-line) / -2);
+}
+
+/* a part of a page (Kino, Tickets): a divider, its heading, its text */
+.part {
+    margin: 0 0 var(--divider-gap);
+}
+
+.page .part h2 {
+    margin-top: 0;
+}
+
+/* a divider inside reading text (Impressum, Datenschutz, Kontakt) keeps
+   the full width, outside the margin of the text */
+.text .divider {
+    margin: var(--divider-gap) calc(-1 * var(--text-inset)) 0;
+}
+
+.text > .divider:first-child {
+    margin-top: 0;
+}
+
+.text .divider + h3 {
+    margin-top: 0;
+}
+
+/* --- going from page to page ---
+   like one shot cutting to the next on the screen in the cinema: the page
+   you leave fades to black, all of it, words included, then the new one
+   fades in */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: fade-out 0.25s ease-in both;
+}
+
+::view-transition-new(root) {
+    animation: fade-in 0.25s 0.25s ease-out both;
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
+
+/* --- content in the screen (main class="in-screen", Vorschau) ---
+   on a desktop the page's content shows in the screen and scrolls inside
+   it, the seats under it stay empty (seats.js lays it over the screen) */
+@media (min-width: 768px) {
+    main.in-screen {
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        overflow-y: auto;
+        /* a short page in the middle of the screen, a long one from the top */
+        align-content: safe center;
+        padding: 0 var(--side);
+        scrollbar-width: thin;
+        scrollbar-color: var(--on-screen, white) transparent;
+    }
+
+    main.in-screen,
+    main.in-screen * {
+        color: var(--on-screen, white);
+        text-shadow: none;
+    }
+
+    /* (the screen's own word gives way to the films) */
+    body:has(main.in-screen) h1.screen > a {
+        visibility: hidden;
+    }
+
+    main.in-screen .divider {
+        display: none;
+    }
+
+    /* the other pages in the screen (Kino, Kontakt, Tickets, ...): the same
+       one column down the middle, everything centered */
+    main.in-screen > :not(.film) {
+        max-width: 34em;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    /* parts side by side, two to a row (Kino's food and drink); twice as
+       wide as the one column */
+    main.in-screen > .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 68em;
+        column-gap: calc(2 * var(--side));
+        align-items: start;
+    }
+
+    /* one left over on its own (Eis) goes in the middle, as wide as one */
+    main.in-screen > .columns > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 2 * var(--side)) / 2);
+    }
+
+    /* the lists' first lines side by side: a note in a column ("Alles
+       Bio!") goes under its list */
+    main.in-screen > .columns .text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    main.in-screen > .columns .text > :not(.leaders) {
+        order: 1;
+        margin: 0.8em 0 0;
+    }
+
+    /* (lists of prices keep their lines to the left, dots to the price) */
+    main.in-screen .leaders {
+        text-align: left;
+    }
+
+    /* like a film's end credits: one narrow column down the middle,
+       everything centered, each film's picture above its title and text
+       (and it rolls up slowly by itself, seats.js) */
+    main.in-screen .film {
+        max-width: 34em;
+        margin: 0 auto;
+        padding: calc(2 * var(--side)) 0;
+        text-align: center;
+    }
+
+    main.in-screen .film:first-of-type {
+        padding-top: var(--side);
+    }
+
+    main.in-screen .film h4 {
+        display: block;
+    }
+
+    /* one weight throughout, like the pages' names */
+    main.in-screen strong,
+    main.in-screen b {
+        font-weight: normal;
+    }
+
+    /* title and date on one line, a space between */
+    main.in-screen .film h4 > span {
+        display: inline;
+    }
+
+    main.in-screen .film h4 > span + span::before {
+        content: " ";
+    }
+
+    /* each picture fits in the screen, so none of it goes behind the seats */
+    main.in-screen .info img {
+        display: block;
+        margin: 0 auto var(--side);
+        max-width: 40%;
+        max-height: calc(0.35 * (var(--in-screen) - 2 * var(--side)));
+        object-fit: contain;
+    }
+}
+
+/* on a phone the homepage has two rows less under the screen, so the
+   screen is taller (seats.js) */
+@media (max-width: 767px) {
+    :root:has(body:not(.page)) {
+        --rows-less: 2;
+    }
+}
+
+/* on a phone Spielzeiten has only the rows with words on them, no empty
+   ones (seats.js) */
+@media (max-width: 767px) {
+    :root:has(.day) {
+        --no-filler: 1;
+    }
+}
+
+/* on a phone too, for Vorschau, Kino, Schafsuche and Tickets (main
+   class="in-screen on-phone"): what's on them shows in the screen, which takes all the space above the pages at
+   the bottom (seats.js), and they roll up like credits */
+@media (max-width: 767px) {
+    :root:has(main.in-screen.on-phone) {
+        /* no empty seats: the screen reaches down to the three rows of
+           pages */
+        --rows: 3;
+    }
+
+    /* the empty rows (and someone sitting in them) in front of the films */
+    body:has(main.in-screen.on-phone) .filler {
+        position: relative;
+        z-index: 2;
+    }
+
+    /* smaller type at the font's own line spacing, as for the days in the
+       screen (Heute, Spielzeiten) */
+    main.in-screen.on-phone,
+    main.in-screen.on-phone * {
+        font-size: 18px;
+        line-height: normal;
+    }
+
+    /* (Kino's food and drink one under the other: the screen is narrow;
+       body, to win over the two columns further down) */
+    body main.in-screen.on-phone > .columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body main.in-screen.on-phone > .columns > :last-child:nth-child(odd) {
+        width: auto;
+        justify-self: stretch;
+    }
+
+    /* Vorschau's films set left (the pictures too) */
+    body main.in-screen.on-phone .film {
+        text-align: left;
+    }
+
+    body main.in-screen.on-phone .film .info img {
+        /* (where the text starts; a taller picture, made smaller to fit,
+           stays at the left of its box rather than in its middle) */
+        margin-left: var(--text-inset);
+        object-position: left;
+    }
+
+    /* half the margins inside the screen, so the words have more room
+       (body, to win over the margins further down) */
+    body main.in-screen.on-phone,
+    body .opens.to-screen > section:is(.heute, .day).open {
+        --text-inset: calc(var(--seat-radius) / 2);
+        padding-left: calc(var(--side) / 2);
+        padding-right: calc(var(--side) / 2);
+    }
+
+    /* (a long title wraps in the narrow screen) */
+    main.in-screen.on-phone .film h4 span {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 767px) {
+    main.in-screen.on-phone {
+        position: absolute;
+        z-index: 1;
+        box-sizing: border-box;
+        overflow-y: auto;
+        /* a short page in the middle of the screen, a long one from the top */
+        align-content: safe center;
+        padding: 0 var(--side);
+        scrollbar-width: thin;
+        scrollbar-color: var(--on-screen, white) transparent;
+    }
+
+    main.in-screen.on-phone,
+    main.in-screen.on-phone * {
+        color: var(--on-screen, white);
+        text-shadow: none;
+    }
+
+    /* (the screen's own word gives way to the films) */
+    body:has(main.in-screen.on-phone) h1.screen > a {
+        visibility: hidden;
+    }
+
+    main.in-screen.on-phone .divider {
+        display: none;
+    }
+
+    /* the other pages in the screen (Kino, Kontakt, Tickets, ...): the same
+       one column down the middle, everything centered */
+    main.in-screen.on-phone > :not(.film) {
+        max-width: 34em;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    /* parts side by side, two to a row (Kino's food and drink); twice as
+       wide as the one column */
+    main.in-screen.on-phone > .columns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 68em;
+        column-gap: calc(2 * var(--side));
+        align-items: start;
+    }
+
+    /* one left over on its own (Eis) goes in the middle, as wide as one */
+    main.in-screen.on-phone > .columns > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 2 * var(--side)) / 2);
+    }
+
+    /* the lists' first lines side by side: a note in a column ("Alles
+       Bio!") goes under its list */
+    main.in-screen.on-phone > .columns .text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    main.in-screen.on-phone > .columns .text > :not(.leaders) {
+        order: 1;
+        margin: 0.8em 0 0;
+    }
+
+    /* (lists of prices keep their lines to the left, dots to the price) */
+    main.in-screen.on-phone .leaders {
+        text-align: left;
+    }
+
+    /* like a film's end credits: one narrow column down the middle,
+       everything centered, each film's picture above its title and text
+       (and it rolls up slowly by itself, seats.js) */
+    main.in-screen.on-phone .film {
+        max-width: 34em;
+        margin: 0 auto;
+        padding: calc(2 * var(--side)) 0;
+        text-align: center;
+    }
+
+    main.in-screen.on-phone .film:first-of-type {
+        padding-top: var(--side);
+    }
+
+    main.in-screen.on-phone .film h4 {
+        display: block;
+    }
+
+    /* one weight throughout, like the pages' names */
+    main.in-screen.on-phone strong,
+    main.in-screen.on-phone b {
+        font-weight: normal;
+    }
+
+    /* title and date on one line, a space between */
+    main.in-screen.on-phone .film h4 > span {
+        display: inline;
+    }
+
+    main.in-screen.on-phone .film h4 > span + span::before {
+        content: " ";
+    }
+
+    /* each picture fits in the screen, so none of it goes behind the seats */
+    main.in-screen.on-phone .info img {
+        display: block;
+        margin: 0 auto var(--side);
+        max-width: 70%;
+        max-height: calc(0.35 * (var(--in-screen) - 2 * var(--side)));
+        object-fit: contain;
+    }
+}
+
+/* a section's heading is on its seat already; in a list shown in the
+   screen it is the headline there (below) */
+.opens.to-screen > section > :is(h2, h3, h4):first-child {
+    display: none;
+}
+
+/* --- the open day in the screen (class="opens to-screen", Spielzeiten) ---
+   on a desktop the open section of the list shows in the screen, like
+   Vorschau's films, and scrolls inside it (seats.js lays it over the
+   screen); the seats of the days stay under it */
+@media (min-width: 768px) {
+    .opens.to-screen > section.open {
+        position: absolute;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        overflow-y: auto;
+        padding: var(--side);
+        scrollbar-width: thin;
+        scrollbar-color: var(--on-screen, white) transparent;
+    }
+
+    .opens.to-screen > section.open,
+    .opens.to-screen > section.open * {
+        color: var(--on-screen, white);
+        text-shadow: none;
+    }
+
+    /* (the screen's own word gives way to the day) */
+    body:has(.opens.to-screen > section.open) h1.screen > a {
+        visibility: hidden;
+    }
+
+    /* one column in the middle of the screen, as on Vorschau (when it's
+       taller than the screen it starts at the top and scrolls) */
+    .opens.to-screen > section.open > ul {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: 34em;
+        margin: 0 auto auto;
+    }
+
+    /* the day's headline above it (the two together in the middle) */
+    .opens.to-screen > section.open > :is(h2, h3, h4):first-child {
+        display: block;
+        flex-shrink: 0;
+        margin: auto 0 var(--row-list);
+    }
+
+    .opens.to-screen .info img {
+        display: block;
+        margin: 0 auto;
+        max-width: 40%;
+        max-height: calc(0.35 * (var(--in-screen) - 2 * var(--side)));
+        object-fit: contain;
+    }
+
+    .opens.to-screen .info p {
+        text-align: center;
+    }
+}
+
+/* on a phone too, for Heute on the homepage and the days on Spielzeiten:
+   tapped, the day's films show in the screen */
+@media (max-width: 767px) {
+    .opens.to-screen > section:is(.heute, .day).open {
+        position: absolute;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        box-sizing: border-box;
+        overflow-y: auto;
+        padding: var(--side);
+        scrollbar-width: thin;
+        scrollbar-color: var(--on-screen, white) transparent;
+        outline: none;
+    }
+
+    .opens.to-screen > section:is(.heute, .day).open,
+    .opens.to-screen > section:is(.heute, .day).open * {
+        color: var(--on-screen, white);
+        text-shadow: none;
+    }
+
+    /* (the screen's own word gives way to the day) */
+    body:has(.opens.to-screen > section:is(.heute, .day).open) h1.screen > a {
+        visibility: hidden;
+    }
+
+    /* one column in the middle of the screen, as on Vorschau (when it's
+       taller than the screen it starts at the top and scrolls) */
+    .opens.to-screen > section:is(.heute, .day).open > ul {
+        flex-shrink: 0;
+        /* (its side margins inside its width, so the times stay in the
+           screen and the dots take what's left between) */
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 34em;
+        margin: 0 auto auto;
+    }
+
+    /* a little smaller than the rest, so the day fits the small screen */
+    .opens.to-screen > section:is(.heute, .day).open,
+    .opens.to-screen > section:is(.heute, .day).open > :is(ul, h3) {
+        font-size: 18px;
+    }
+
+    /* (the lines at the font's own spacing) */
+    .opens.to-screen > section:is(.heute, .day).open > ul {
+        line-height: normal;
+    }
+
+    /* the day's headline above it (the two together in the middle) */
+    .opens.to-screen > section:is(.heute, .day).open > :is(h2, h3, h4):first-child {
+        display: block;
+        flex-shrink: 0;
+        /* (no empty line under it: the screen is small on a phone) */
+        margin: auto 0 0;
+    }
+
+    /* (a film's still on Spielzeiten fits in the screen) */
+    .opens.to-screen .info img {
+        display: block;
+        margin: 0 auto;
+        max-width: 70%;
+        max-height: calc(0.35 * (var(--in-screen) - 2 * var(--side)));
+        object-fit: contain;
+    }
+
+    .opens.to-screen .info p {
+        text-align: center;
+    }
+}

@@ -1,0 +1,148 @@
+:root {
+    /* colours of this version: black page and seats (and the person in
+       the audience), blue lines and type; the screen is blue, with what's
+       written on it and the logo in white */
+    --bg: #000000;
+    --fg: #508ef5;
+    --on-screen: #ffffff;
+    --logo-filter: none;
+
+    /* everything is set in Times, at one size: the page names on the screen,
+       the words in the seats, the lists, the headings and the reading text */
+    --font: 'Times New Roman', Times, serif;
+    --size: 24px;
+    /* fixed offset so the shadow is identical on every size of text */
+    /* the shadow is built from two copies, 1px and 2px away, so it stays solid:
+       with a single copy 2px away, the white shows through between thin
+       strokes and their shadow */
+    --shadow: none;
+    /* line heights: the words in the seats, everything else */
+    --leading-menu: 0.78;
+    --leading-text: 1.3;
+    /* a word sits in the middle of its seat: the middle of its capitals
+       (from their top to the baseline) halfway between the seat's line and
+       the next one; measured for Times at the tight line height of the
+       seats */
+    --word-middle: 0.7em;
+    /* text that runs across the page keeps this far from the sides, so it
+       starts and ends where the seat curves become straight */
+    --text-inset: var(--seat-radius);
+}
+
+/* (the iPhone keeps every size as set: otherwise Safari enlarges the type
+   of longer paragraphs by itself, so a page has two sizes) */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html, body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--size);
+    background: var(--bg);
+    color: var(--fg);
+    text-shadow: var(--shadow);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --- content pages (the screen, the page padding and the seats are in seats.css) --- */
+
+.page h2 {
+    margin: 6vw 0 12px;
+    font-size: inherit;
+    line-height: var(--leading-text);
+    font-weight: normal;
+    text-align: center;
+}
+
+/* whatever comes first under the screen follows closely */
+.page main > :first-child {
+    margin-top: 0;
+}
+
+/* reading text */
+.text {
+    padding-left: var(--text-inset);
+    padding-right: var(--text-inset);
+    line-height: var(--leading-text);
+}
+
+.text h3 {
+    margin: 1.4em 0 0.2em;
+    font-size: inherit;
+    font-weight: bold;
+}
+
+.text p {
+    margin: 0 0 0.8em;
+}
+
+.text ul {
+    margin: 0 0 0.8em;
+    padding-left: 1.2em;
+}
+
+.text a,
+.info a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+/* title ..... price, with the dots filling the gap */
+.leaders,
+.text .leaders {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.leaders li {
+    display: flex;
+    align-items: baseline;
+}
+
+.leaders li span:last-child {
+    order: 2;
+    padding-left: 0.1em;
+    white-space: nowrap;
+}
+
+.leaders li::after {
+    content: "........................................................................................................................................................................................................................................................................................................................................................................................................";
+    order: 1;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* the price list */
+.leaders.large {
+    margin-bottom: 12px;
+    padding-left: var(--text-inset);
+    padding-right: var(--text-inset);
+    line-height: var(--leading-text);
+}
+
+
+/* image + short text that opens under a film */
+.info img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.info .credits {
+    font-style: italic;
+}
+
+.info p {
+    margin: 0.8em 0 0;
+    padding-left: var(--text-inset);
+    padding-right: var(--text-inset);
+    line-height: var(--leading-text);
+}
