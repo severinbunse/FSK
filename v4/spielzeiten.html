@@ -308,7 +308,7 @@
 </main>
 
 <footer class="site-footer text">
-    <a href="index.html"><img src="../images/logo_fsk_kino.png" alt="fsk Kino" width="200"></a>
+    <a href="index.html"><img src="../assets/images/logo_fsk_kino.png" alt="fsk Kino" width="200"></a>
     <p>Segitzdamm 2<br>10969 Berlin<br>Deutschland</p>
     <p>Tel: <a href="tel:+49306142464">030 6142464</a><br>Vorbestellungen tgl. 12–22 Uhr</p>
     <p>Fax: 030 6159185</p>
@@ -441,7 +441,7 @@
     // fetch the stills in the background once the page has loaded, so they show instantly on tap
     window.addEventListener('load', () => {
         Object.values(films).forEach(film => {
-            new Image().src = `../images/films/${film.img}`;
+            new Image().src = `../assets/images/films/${film.img}`;
         });
     });
 
@@ -458,7 +458,7 @@
             if (!film) return;
             const info = document.createElement('li');
             info.className = 'info';
-            info.innerHTML = `<img src="../images/films/${film.img}" alt="${title}"><p class="credits">${film.by}<br>${film.credits}</p><p>${film.text}</p>`
+            info.innerHTML = `<img src="../assets/images/films/${film.img}" alt="${title}"><p class="credits">${film.by}<br>${film.credits}</p><p>${film.text}</p>`
                 + `<p><a href="${film.tickets}">Tickets &amp; Termine</a></p>`;
             li.after(info);
         });

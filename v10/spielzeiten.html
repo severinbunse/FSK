@@ -303,7 +303,7 @@
     // fetch the stills in the background once the page has loaded, so they show instantly on tap
     window.addEventListener('load', () => {
         Object.values(films).forEach(film => {
-            new Image().src = `../images/films/${film.img}`;
+            new Image().src = `../assets/images/films/${film.img}`;
         });
     });
 
@@ -330,7 +330,7 @@
 
             const info = document.createElement('li');
             info.className = 'info';
-            info.innerHTML = `<img src="../images/films/${film.img}" alt="${title}"><p class="credits">${film.by}<br>${film.credits}</p><p>${film.text}</p>`
+            info.innerHTML = `<img src="../assets/images/films/${film.img}" alt="${title}"><p class="credits">${film.by}<br>${film.credits}</p><p>${film.text}</p>`
                 + `<p><a href="${film.tickets}">Tickets &amp; Termine</a></p>`;
             li.after(info);
             window.fskLayout();
