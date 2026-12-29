@@ -470,39 +470,8 @@ h1.screen {
 }
 
 /* --- going from page to page ---
-   like one shot cutting to the next on the screen in the cinema: the page
-   you leave fades to black, all of it, words included, then the new one
-   fades in */
-@view-transition {
-    navigation: auto;
-}
+   no transition: the next page simply appears */
 
-::view-transition-old(root) {
-    animation: fade-out 0.25s ease-in both;
-}
-
-::view-transition-new(root) {
-    animation: fade-in 0.25s 0.25s ease-out both;
-}
-
-@keyframes fade-out {
-    to {
-        opacity: 0;
-    }
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        animation: none;
-    }
-}
 
 /* --- content in the screen (main class="in-screen", Vorschau) ---
    on a desktop the page's content shows in the screen and scrolls inside
