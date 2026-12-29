@@ -752,7 +752,9 @@ h1.screen {
         overflow-y: auto;
         /* a short page in the middle of the screen, a long one from the top */
         align-content: safe center;
-        padding: 0 var(--side);
+        /* room above and below, as on a desktop (below, also the part of
+           the screen behind the first row) */
+        padding: calc(3 * var(--side)) var(--side) calc(3 * var(--side) + var(--screen-under));
         scrollbar-width: thin;
         scrollbar-color: var(--on-screen, white) transparent;
     }
@@ -992,5 +994,38 @@ h1.screen {
 
     .opens.to-screen .info p {
         text-align: center;
+    }
+}
+
+/* --- phone: the same typographic rules as on a desktop, at the phone's
+   own type size --- */
+@media (max-width: 767px) {
+    /* titles (Anfahrt, Getränke, the days, ...) and film titles in capitals */
+    main :is(h2, h3):not(.screen-title),
+    main .film h4 > span:first-child {
+        text-transform: uppercase;
+    }
+
+    /* where the page sits in the screen, it starts with its own title, as
+       on a desktop: as written, and as much bigger than the text there
+       (18) as on a desktop, on the same scale (36) */
+    main.in-screen.on-phone > .screen-title {
+        display: block;
+        margin: 0 0 0.5em;
+        font-size: 36px;
+        line-height: 1.1;
+    }
+
+    /* sections in the screen an empty line apart */
+    main.in-screen.on-phone :is(h2, h3):not(.screen-title) {
+        margin-top: calc(0.8em + var(--leading-text) * 1em);
+    }
+
+    main.in-screen.on-phone .part {
+        margin-bottom: 0;
+    }
+
+    main.in-screen.on-phone .film:first-of-type {
+        padding-top: 0;
     }
 }

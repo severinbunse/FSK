@@ -375,9 +375,14 @@
     if (inScreen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         let held = false, atEnd = false, waitUntil = performance.now() + ROLL_WAIT, last, at = 0;
         const hold = () => { waitUntil = performance.now() + ROLL_WAIT; };
-        inScreen.addEventListener('mouseenter', () => { held = true; });
-        inScreen.addEventListener('mouseleave', () => { held = false; hold(); });
-        for (const type of ['wheel', 'touchstart', 'keydown']) inScreen.addEventListener(type, hold, { passive: true });
+        // (a mouse over it holds it; on a phone a tap pretends to be a mouse,
+        // so only a real mouse counts)
+        inScreen.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
+        inScreen.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { held = false; hold(); } });
+        // a finger on it holds it until it lets go, and a while after
+        inScreen.addEventListener('touchstart', () => { held = true; }, { passive: true });
+        for (const type of ['touchend', 'touchcancel']) inScreen.addEventListener(type, () => { held = false; hold(); }, { passive: true });
+        for (const type of ['wheel', 'keydown']) inScreen.addEventListener(type, hold, { passive: true });
         const roll = now => {
             const dt = last === undefined ? 0 : (now - last) / 1000;
             last = now;
@@ -390,6 +395,11 @@
                 waitUntil = now + ROLL_WAIT;
             } else if (inScreen.scrollTop >= inScreen.scrollHeight - inScreen.clientHeight - 1) {
                 atEnd = true;
+                waitUntil = now + ROLL_WAIT;
+            } else if (Math.abs(inScreen.scrollTop - at) > 2) {
+                // someone else moved it (a flick still sliding on after the
+                // finger let go): wait, rather than pull it back
+                at = inScreen.scrollTop;
                 waitUntil = now + ROLL_WAIT;
             } else {
                 // (kept apart from scrollTop, which only takes whole pixels)
