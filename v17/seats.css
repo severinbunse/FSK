@@ -688,18 +688,6 @@ h1.screen {
         justify-self: stretch;
     }
 
-    /* Vorschau's films set left (the pictures too) */
-    body main.in-screen.on-phone .film {
-        text-align: left;
-    }
-
-    body main.in-screen.on-phone .film .info img {
-        /* (where the text starts; a taller picture, made smaller to fit,
-           stays at the left of its box rather than in its middle) */
-        margin-left: var(--text-inset);
-        object-position: left;
-    }
-
     /* half the margins inside the screen, so the words have more room
        (body, to win over the margins further down) */
     body main.in-screen.on-phone,

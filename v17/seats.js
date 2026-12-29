@@ -372,8 +372,9 @@
     // starts again from the top once it has reached the end
     const ROLL_SPEED = 25;  // pixels a second
     const ROLL_WAIT = 3000; // milliseconds after scrolling before it rolls on
+    const ROLL_START = 6000; // milliseconds after the page opens before it starts rolling
     if (inScreen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        let held = false, atEnd = false, waitUntil = performance.now() + ROLL_WAIT, last, at = 0;
+        let held = false, atEnd = false, waitUntil = performance.now() + ROLL_START, last, at = 0;
         const hold = () => { waitUntil = performance.now() + ROLL_WAIT; };
         // (a mouse over it holds it; on a phone a tap pretends to be a mouse,
         // so only a real mouse counts)
