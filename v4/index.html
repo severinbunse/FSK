@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>FSK</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=29">
 <style type="text/css">
 
     body {
@@ -58,6 +58,45 @@
         line-height: var(--leading-menu);
     }
 
+    /* desktop: a film opens its text underneath */
+    @media (min-width: 900px) {
+        .today li {
+            cursor: pointer;
+        }
+
+        .today .info {
+            display: block;
+            cursor: auto;
+            margin: 8px 0 24px;
+        }
+
+        .today .info::after {
+            content: none;
+        }
+
+        body {
+            padding: 0 3vw;
+        }
+
+        .menu-link {
+            display: none;
+        }
+
+        .logo {
+            position: absolute;
+            top: 0;
+            left: 3vw;
+            height: 46vh;
+            padding-top: calc(3vw + env(safe-area-inset-top));
+        }
+
+        .today {
+            font-size: 84px;
+            line-height: 0.85;
+            padding-bottom: calc(3vw + env(safe-area-inset-bottom));
+        }
+    }
+
     /* SAVED FOR LATER: Menü as a button with only the top of a rounded outline.
        Not in use. To switch it on, change the link to class="menu-link outlined".
        Outline about as thick as the letter stems, its shadow is a black copy
@@ -96,13 +135,22 @@
 
 <div class="screen">
 
+<nav class="top-menu">
+    <a href="spielzeiten.html">Spielzeiten</a>
+    <a href="vorschau.html">Vorschau</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a href="kino.html">Kino</a>
+    <span>Schafsuche</span>
+    <a href="tickets.html">Tickets</a>
+</nav>
+
 <div class="logo">
-    <img src="../assets/images/logo_vertical.png" alt="fsk Kino">
+    <img src="../assets/images/logo_vertical_clean.png" alt="fsk Kino">
     <a class="menu-link" href="menu.html">Menü</a>
 </div>
 
 <section class="today">
-    <h2>Heute, Do. 28.5</h2>
+    <h2>Heute, Do. 28.5<span class="year">.26</span></h2>
     <ul class="leaders">
         <li><a href="spielzeiten.html#d-2026-05-28">Rose</a><span>17:45</span></li>
         <li><a href="spielzeiten.html#d-2026-05-28">Eagles Of The Republic</a><span>18:00</span></li>
@@ -112,6 +160,35 @@
 </section>
 
 </div>
+
+<script src="films.js"></script>
+<script>
+    window.addEventListener('load', () => {
+        Object.values(films).forEach(film => {
+            new Image().src = `../assets/images/films/${film.img}`;
+        });
+    });
+
+    document.querySelectorAll('.today li').forEach(li => {
+        li.addEventListener('click', e => {
+            if (!matchMedia('(min-width: 900px)').matches) return;
+            e.preventDefault();
+            const next = li.nextElementSibling;
+            if (next && next.classList.contains('info')) {
+                next.remove();
+                return;
+            }
+            const title = li.firstElementChild.textContent;
+            const film = films[title];
+            if (!film) return;
+            const info = document.createElement('li');
+            info.className = 'info';
+            info.innerHTML = `<img src="../assets/images/films/${film.img}" alt="${title}"><p class="credits">${film.by}<br>${film.credits}</p><p>${film.text}</p>`
+                + `<p><a href="${film.tickets}">Tickets &amp; Termine</a></p>`;
+            li.after(info);
+        });
+    });
+</script>
 
 </body>
 </html>

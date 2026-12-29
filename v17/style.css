@@ -72,10 +72,11 @@ a {
     line-height: var(--leading-text);
 }
 
+/* one weight throughout, like the other titles */
 .text h3 {
     margin: 1.4em 0 0.2em;
     font-size: inherit;
-    font-weight: bold;
+    font-weight: normal;
 }
 
 .text p {

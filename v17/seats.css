@@ -69,10 +69,15 @@ body {
         --seat-length: 180px;
     }
 
-    /* all type 16 on a desktop (on Bringhurst's scale: 6, 7, 8, 9, 10, 11,
+    /* all type 21 on a desktop (on Bringhurst's scale: 6, 7, 8, 9, 10, 11,
        12, 14, 16, 18, 21, 24, 36, 48, 60, 72) */
     :root {
-        --size: 16px;
+        --size: 21px;
+    }
+
+    /* titles (the days, Anfahrt, Getränke, ...) in capitals */
+    main :is(h2, h3) {
+        text-transform: uppercase;
     }
 
     /* the pages shown in the screen (Vorschau, Kino, ...) have one row less */
@@ -129,6 +134,21 @@ h1.screen {
     top: 11%;
     height: 78%;
     width: auto;
+}
+
+/* the links on Kontakt in two columns side by side, centred */
+.link-columns {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+    column-gap: 3em;
+    text-align: center;
+}
+
+/* a page's title in its own text, shown only where the page sits in the
+   screen on a desktop (below) */
+.screen-title {
+    display: none;
 }
 
 /* --- the seats --- */
@@ -206,6 +226,10 @@ h1.screen {
 .filler {
     margin-top: 12px;
     grid-auto-rows: var(--row);
+    /* in front of content shown in the screen, so the text scrolls on
+       behind someone sitting in these rows */
+    position: relative;
+    z-index: 2;
 }
 
 /* --- someone in the audience (added to some empty seats by seats.js) ---
@@ -489,7 +513,9 @@ h1.screen {
         overflow-y: auto;
         /* a short page in the middle of the screen, a long one from the top */
         align-content: safe center;
-        padding: 0 var(--side);
+        /* room above and below, so a long page doesn't touch the edges
+           (below, also the part of the screen behind the first row) */
+        padding: calc(3 * var(--side)) var(--side) calc(3 * var(--side) + var(--screen-under));
         scrollbar-width: thin;
         scrollbar-color: var(--on-screen, white) transparent;
     }
@@ -500,9 +526,39 @@ h1.screen {
         text-shadow: none;
     }
 
-    /* (the screen's own word gives way to the films) */
+    /* (the screen's own word gives way to the page, which starts with its
+       own title instead, .screen-title) */
     body:has(main.in-screen) h1.screen > a {
         visibility: hidden;
+    }
+
+    /* sections on every page (Anfahrt, Getränke, Impressum's parts, ...) an
+       empty line apart: the usual gap after a paragraph plus one line */
+    main.in-screen :is(h2, h3):not(.screen-title),
+    main.in-screen .divider + :is(h2, h3) {
+        margin-top: calc(0.8em + var(--leading-text) * 1em);
+    }
+
+    /* (the gap comes from the titles alone, not also from the parts) */
+    main.in-screen .part {
+        margin-bottom: 0;
+    }
+
+    /* (a title at the top of a column: the paragraph above already gives
+       its usual gap, which doesn't merge into the column) */
+    main.in-screen > .columns .part > :is(h2, h3) {
+        margin-top: calc(var(--leading-text) * 1em);
+    }
+
+    /* the page's title at the top of what scrolls in the screen, bigger
+       than the rest (48 on the scale), and as written, not in capitals */
+    main.in-screen > .screen-title {
+        display: block;
+        margin-top: 0;
+        margin-bottom: 0.5em;
+        font-size: 48px;
+        line-height: 1.1;
+        text-transform: none;
     }
 
     main.in-screen .divider {
@@ -524,15 +580,25 @@ h1.screen {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         max-width: 68em;
-        column-gap: calc(2 * var(--side));
+        column-gap: 1.5em;
         align-items: start;
+    }
+
+    /* (no inner padding where the two columns meet, so the gap between
+       them is only the column gap) */
+    main.in-screen > .columns > :nth-child(odd) .text {
+        padding-right: 0;
+    }
+
+    main.in-screen > .columns > :nth-child(even) .text {
+        padding-left: 0;
     }
 
     /* one left over on its own (Eis) goes in the middle, as wide as one */
     main.in-screen > .columns > :last-child:nth-child(odd) {
         grid-column: 1 / -1;
         justify-self: center;
-        width: calc((100% - 2 * var(--side)) / 2);
+        width: calc((100% - 1.5em) / 2);
     }
 
     /* the lists' first lines side by side: a note in a column ("Alles
@@ -563,7 +629,7 @@ h1.screen {
     }
 
     main.in-screen .film:first-of-type {
-        padding-top: var(--side);
+        padding-top: 0;
     }
 
     main.in-screen .film h4 {
@@ -583,6 +649,11 @@ h1.screen {
 
     main.in-screen .film h4 > span + span::before {
         content: " ";
+    }
+
+    /* the film's title in capitals, like the other titles (not its date) */
+    main.in-screen .film h4 > span:first-child {
+        text-transform: uppercase;
     }
 
     /* each picture fits in the screen, so none of it goes behind the seats */

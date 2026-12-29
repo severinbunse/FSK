@@ -353,10 +353,10 @@
             top: box.top + root.scrollTop + 'px',
             left: box.left + 'px',
             width: box.width + 'px',
-            // (on a phone down to the screen's bottom edge, so the words
-            // scroll on behind the first row of seats instead of stopping
-            // at a strip of bare screen above it)
-            height: box.height - (desktop.matches ? cssValue('--screen-under') : 0) + 'px',
+            // (down to the screen's bottom edge, so the words scroll on
+            // behind the first row of seats instead of stopping at a
+            // straight line above it)
+            height: box.height + 'px',
         });
         // (so a picture can be made to fit in it, seats.css)
         el.style.setProperty('--in-screen', el.clientHeight + 'px');

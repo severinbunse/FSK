@@ -1,13 +1,16 @@
 @font-face {
     font-family: 'SFMoviePoster';
-    src: url('../assets/fonts/sf_movie_poster.woff2') format('woff2');
+    /* a copy of the font that tells the browser how tall its capitals really
+       are (the original says they are shorter), so Safari doesn't cut off their
+       tops; spacing and placement are unchanged */
+    src: url('../assets/fonts/sf_movie_poster_tall.woff2') format('woff2');
     font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'SFMoviePoster';
-    src: url('../assets/fonts/sf_movie_poster_oblique.woff2') format('woff2');
+    src: url('../assets/fonts/sf_movie_poster_oblique_tall.woff2') format('woff2');
     font-weight: normal;
     font-style: italic;
 }
@@ -186,6 +189,11 @@ a {
 }
 
 /* big centered lines in Movie Poster, e.g. the address */
+/* the comma in the Kino address shows only on desktop */
+.comma {
+    display: none;
+}
+
 .big {
     margin: 0 0 12px;
     font-size: var(--size-60);
@@ -200,8 +208,29 @@ a {
     height: auto;
 }
 
-.info .credits {
-    font-style: italic;
+@media (min-width: 900px) {
+    .info img {
+        width: 50%;
+        margin: 0 auto;
+    }
+
+    .day li.info,
+    .today li.info {
+        margin-bottom: 32px;
+    }
+
+    .info .credits {
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+@media (max-width: 899px) {
+    .info .credits {
+        font-style: italic;
+    }
 }
 
 .info p {
@@ -221,6 +250,12 @@ a {
     margin-top: 72px;
 }
 
+/* the footer is taken out for now, on every page and screen; delete this
+   rule to bring it back */
+.site-footer {
+    display: none !important;
+}
+
 .site-footer img {
     display: block;
     filter: drop-shadow(var(--shadow));
@@ -230,5 +265,253 @@ a {
 
 .site-footer p {
     margin: 0 0 0.8em;
+}
+
+/* desktop: the footer on the page's three columns (address, contact,
+   links with the legal lines underneath) */
+@media (min-width: 900px) {
+    .page .site-footer.text {
+        display: grid;
+        /* three columns as wide as their lines, spread across the page */
+        grid-template-columns: repeat(3, auto);
+        justify-content: space-between;
+        gap: 0.8em 3vw;
+        width: auto;
+        margin: 120px 0 0;
+        padding-bottom: 3vw;
+        font-size: 24px;
+    }
+
+    /* the logo is already at the top of every page */
+    .site-footer > a:first-child {
+        display: none;
+    }
+
+    .site-footer p {
+        margin: 0;
+    }
+
+    /* address and contact take both rows, so the legal lines follow
+       straight under the links */
+    .site-footer p:nth-of-type(1),
+    .site-footer p:nth-of-type(2) {
+        grid-row: span 2;
+    }
+
+    .site-footer p:last-child {
+        grid-column: 3;
+    }
+}
+
+/* desktop: the menu across the top of every page, instead of the Menü button and the X */
+.top-menu {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .top-menu {
+        display: flex;
+        gap: 0.5em;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        padding: calc(3vw + env(safe-area-inset-top)) 0.25em 12px;
+        font-size: 84px;
+        line-height: var(--leading-menu);
+        white-space: nowrap;
+    }
+
+    .top-menu [aria-current] {
+        color: #a8c7fa;
+    }
+
+    .close,
+    .menu-link {
+        display: none;
+    }
+
+    .page {
+        padding-top: calc(3vw + 84px);
+    }
+}
+
+/* desktop: the logo in the top left corner of every page, back to Home */
+.side-logo {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .side-logo {
+        display: block;
+        position: absolute;
+        top: calc(3vw + env(safe-area-inset-top));
+        left: 3vw;
+        z-index: 10;
+        height: min(calc(46vh - 3vw), 370px);
+    }
+
+    .side-logo img {
+        display: block;
+        height: 100%;
+        width: auto;
+    }
+
+}
+
+/* desktop type: display type 84px at tight line spacing across the whole
+   width (as the films on Home and Spielzeiten), reading text in a centred
+   column half the page wide */
+@media (min-width: 900px) {
+    .page h1 {
+        line-height: 0.85;
+    }
+
+    .page h2,
+    .big,
+    .leaders.large {
+        font-size: 84px;
+        line-height: 0.85;
+    }
+
+    .page .text {
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* reading text a size up from the phone's 18px */
+    .text,
+    .info p {
+        font-size: 24px;
+    }
+}
+
+/* the year after a date, only on a desktop (as on Vorschau: 8.10.26) */
+.year {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .year {
+        display: inline;
+    }
+}
+
+/* desktop, Tickets, Kontakt: starting underneath the logo, the
+   information spread over three columns (as wide as Vorschau's picture
+   and text columns); a heading stays with what follows it.
+   Kino keeps one centred text column, only starting underneath the logo. */
+@media (min-width: 900px) {
+    .below-logo main {
+        margin-top: max(0px, min(46vh - 3vw, 370px) - 4vw - 186px + 64px);
+    }
+
+    /* the address on Kino in line with the text column */
+    .below-logo .big {
+        width: 50%;
+        margin: 0 auto 0.8em;
+    }
+
+    /* the address on Kino and "Tickets kaufen" set as reading text */
+    .below-logo .big,
+    .thirds .big {
+        font-family: var(--font-text);
+        font-size: 24px;
+        line-height: var(--leading-text);
+        text-align: left;
+    }
+
+    .below-logo .big .comma {
+        display: inline;
+    }
+
+    .below-logo .big br {
+        display: none;
+    }
+
+    .below-logo .big a,
+    .thirds .big a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+    }
+
+    /* Tickets: one topic per column instead of text flowing on */
+    .thirds main.cols {
+        columns: auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .thirds .col > :first-child {
+        margin-top: 0;
+    }
+
+    .thirds .col > .text,
+    .thirds .col > .leaders {
+        margin-bottom: 48px;
+    }
+
+    .thirds .col > .big {
+        margin-bottom: 0.8em;
+    }
+
+    .thirds main {
+        margin-top: max(0px, min(46vh - 3vw, 370px) - 4vw - 186px + 64px);
+        columns: 3;
+        column-gap: 3vw;
+    }
+
+    .thirds main > * {
+        break-inside: avoid;
+    }
+
+    /* (a long text, as on Kontakt, may go on in the next column between
+       its paragraphs) */
+    .thirds main > .text:only-child {
+        break-inside: auto;
+    }
+
+    .thirds .text > * {
+        break-inside: avoid;
+    }
+
+    .thirds a[href^="mailto"] {
+        white-space: nowrap;
+    }
+
+    /* the ticket prices set as reading text, like the price lists on Kino */
+    .thirds .leaders.large {
+        font-family: var(--font-text);
+        font-size: 24px;
+        line-height: var(--leading-text);
+        margin-bottom: 0.8em;
+    }
+
+    .thirds main h2 {
+        break-after: avoid;
+        text-align: left;
+    }
+
+    .thirds main > :first-child,
+    .thirds main h2 {
+        margin-top: 0;
+    }
+
+    .thirds .text,
+    .thirds .big {
+        width: auto;
+        margin-left: 0;
+        margin-right: 0;
+        text-align: left;
+    }
+
+    .thirds main > .text,
+    .thirds main > .big,
+    .thirds main > .leaders {
+        margin-bottom: 48px;
+    }
 }
 

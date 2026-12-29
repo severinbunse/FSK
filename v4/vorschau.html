@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>FSK – Vorschau</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=29">
 <style type="text/css">
     .start {
         margin-top: 6vw;
@@ -27,12 +27,114 @@
         margin: 12px 0 36px;
     }
 
+    /* the date in the film's line only on a desktop */
+    .start h4 .from {
+        display: none;
+    }
+
     .film .info {
         margin-top: 8px;
+    }
+
+    @media (min-width: 900px) {
+        /* as on Spielzeiten: the whole width, the dates and titles 84px,
+           the picture and text in a narrower column in the middle */
+        .page main {
+            width: auto;
+        }
+
+        .start {
+            font-size: 84px;
+            line-height: 0.85;
+        }
+
+        /* title, first date and first film one line apart, like Spielzeiten */
+        .start:first-child {
+            margin-top: 0;
+        }
+
+        /* the films start underneath the logo, as on Home (the logo's
+           bottom, less the menu and the title above main) */
+        .page main {
+            margin-top: max(0px, min(46vh - 3vw, 370px) - 4vw - 186px + 64px);
+        }
+
+        .start:first-child .film:first-of-type {
+            margin-top: 0;
+        }
+
+        /* the date moves into the film's line: title ..... ab 8.10.,
+           across the whole width like the times on Spielzeiten; the dots
+           follow the last line of a long title */
+        .start h3 {
+            display: none;
+        }
+
+        .start h4 {
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+            padding-right: 4.4em;
+            box-sizing: border-box;
+        }
+
+        .start h4 > :first-child::after {
+            content: "................................................................................................................................................................................................................................................................................................................................................................................................................";
+            display: inline-block;
+            width: 0;
+            white-space: nowrap;
+        }
+
+        .start h4 .from {
+            display: inline;
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            padding-left: 0.1em;
+            background: #508ef5;
+        }
+
+        /* the picture on the left, in line with the title, the text
+           beside it (a third of the width, the text two thirds) */
+        .film .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            column-gap: 3vw;
+            align-items: start;
+            margin-top: 16px;
+        }
+
+        .film .info img {
+            grid-column: 1;
+            grid-row: 1 / span 20;
+            width: 100%;
+        }
+
+        .film .info > :not(img) {
+            grid-column: 2 / 4;
+            width: auto;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .film .info > p:first-of-type {
+            margin-top: 0;
+        }
     }
 </style>
 </head>
 <body class="page">
+
+<a class="side-logo" href="index.html"><img src="../assets/images/logo_vertical_clean.png" alt="fsk Kino"></a>
+
+<nav class="top-menu">
+    <a href="spielzeiten.html">Spielzeiten</a>
+    <a href="vorschau.html" aria-current="page">Vorschau</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a href="kino.html">Kino</a>
+    <span>Schafsuche</span>
+    <a href="tickets.html">Tickets</a>
+</nav>
 
 <a class="close" href="index.html" aria-label="Zurück zum Menü">
     <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="white" stroke-width="2">
@@ -47,12 +149,12 @@
     <section class="start">
         <h3>Ab Do. 8.10</h3>
         <article class="film">
-            <h4>Sternbrücke Forever</h4>
+            <h4><span>Sternbrücke Forever</span><span class="from">ab&nbsp;8.10.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/sternbruecke-forever.webp" alt="Sternbrücke Forever" loading="lazy">
             <p class="credits">Ein Film von Christian Hornung<br>DE 2026, 99 Min., Deutsch, Englisch mit deutschen Untertiteln</p>
             <p><strong>Am 8.10. mit anschließendem Filmgespräch.</strong></p>
-            <p>Der Deutschlandfunk titelte: ein Flugzeugträger im Wohngebiet, und so sieht es auch aus. Seit dem 1. September ist die neue sogenannte „Monsterbrücke“ fertig, Züge und Bahnen fahren wieder und die eigentlich denkmalgeschützte alte Sternbrücke in Hamburg-Altona ist Geschichte. Nun überspannte schon das vor hundert Jahren errichtete und jetzt abgerissene Bauwerk kein lauschiges Plätzchen, oder war der Grund für den Denkmalschutz auf den ersten Blick erkennbar. …</p>
+            <p>Der Deutschlandfunk titelte: ein Flugzeugträger im Wohngebiet, und so sieht es auch aus. Seit dem 1. September ist die neue sogenannte „Monsterbrücke“ fertig, Züge und Bahnen fahren wieder und die eigentlich denkmalgeschützte alte Sternbrücke in Hamburg-Altona ist Geschichte. Nun überspannte schon das vor hundert Jahren errichtete und jetzt abgerissene Bauwerk kein lauschiges Plätzchen, noch war der Grund für den Denkmalschutz auf den ersten Blick erkennbar. …</p>
             <p><a href="https://booking.cinetixx.de/frontend/#/movie/2278359999/3622311618">Tickets &amp; Termine</a></p>
             </div>
         </article>
@@ -61,7 +163,7 @@
     <section class="start">
         <h3>Ab Do. 15.10</h3>
         <article class="film">
-            <h4>London</h4>
+            <h4><span>London</span><span class="from">ab&nbsp;15.10.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/london.webp" alt="London" loading="lazy">
             <p class="credits">Ein Film von Sebastian Brameshuber<br>AT 2026, 122 min., deutsche OF mit englischen Untertiteln</p>
@@ -73,7 +175,7 @@
     <section class="start">
         <h3>Ab Do. 22.10</h3>
         <article class="film">
-            <h4>Die andere Seite</h4>
+            <h4><span>Die andere Seite</span><span class="from">ab&nbsp;22.10.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/die-andere-seite.webp" alt="Die andere Seite" loading="lazy">
             <p class="credits">Ein Film von Mariko Minoguchi<br>DE 2026, 106 Min.</p>
@@ -82,17 +184,17 @@
             </div>
         </article>
         <article class="film">
-            <h4>Liebhaberinnen</h4>
+            <h4><span>Liebhaberinnen</span><span class="from">ab&nbsp;22.10.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/liebhaberinnen.webp" alt="Liebhaberinnen" loading="lazy">
-            <p class="credits">Ein Film von Koxi<br>DE/LX 2026, 98 Min., deutsche OmeU</p>
+            <p class="credits">Ein Film von Koxi<br>DE/LU 2026, 98 Min., deutsche OmeU</p>
             <p><strong>Am 24.10. mit anschließendem Filmgespräch mit Koxi.</strong></p>
             <p>Schlafsack auf dem Boden vor dem Fitnessstudio-Kästchen, Coaching-Seminar und morgendliches Shift-Briefing (mit Verkaufslächeln-Übung): knallharte Situationen, in denen sich Brigitte (Johanna Wokalek) wiederfindet. Sie ist die Protagonistin dieser Elfriede-Jelinek-Adaption, für die Debütantin Koxi Inventur mit dem einstigen Erfolgs-Roman der späteren Nobelpreisträgerin macht, indem sie ihn aus den 1970er Jahren in den heutigen Spätkapitalismus katapultiert. …</p>
             <p><a href="https://booking.cinetixx.de/frontend/#/movie/2278359999/3642095315">Tickets &amp; Termine</a></p>
             </div>
         </article>
         <article class="film">
-            <h4>Possible Love</h4>
+            <h4><span>Possible Love</span><span class="from">ab&nbsp;22.10.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/possible-love.webp" alt="Possible Love" loading="lazy">
             <p class="credits">Ein Film von Lee Chang-dong<br>KR 2026, 164 Min., koreanische OmU</p>
@@ -104,7 +206,7 @@
     <section class="start">
         <h3>Ab Do. 5.11</h3>
         <article class="film">
-            <h4>If Pigeons Turned to Gold</h4>
+            <h4><span>If Pigeons Turned to Gold</span><span class="from">ab&nbsp;5.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/if-pigeons-turned-to-gold.webp" alt="If Pigeons Turned to Gold" loading="lazy">
             <p class="credits">Ein Film von Pepa Lubojacki<br>CZ/SK 2026, 110 Min., Tschechisch, Englisch OmU</p>
@@ -112,7 +214,7 @@
             </div>
         </article>
         <article class="film">
-            <h4>Iván & Hadoum</h4>
+            <h4><span>Iván & Hadoum</span><span class="from">ab&nbsp;5.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/ivan-hadoum.webp" alt="Iván &amp; Hadoum" loading="lazy">
             <p class="credits">Ein Film von Ian de la Rosa<br>ES/DE/BE 2026, 100 Min., spanisch, arabische OmU</p>
@@ -120,7 +222,7 @@
             </div>
         </article>
         <article class="film">
-            <h4>Minotaurus</h4>
+            <h4><span>Minotaurus</span><span class="from">ab&nbsp;5.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/minotaurus.webp" alt="Minotaurus" loading="lazy">
             <p class="credits">Ein Film von Andrei Zvyagintsev<br>FR/DE/LT 2026, 140 Min., russische OmU</p>
@@ -132,7 +234,7 @@
     <section class="start">
         <h3>Ab Do. 12.11</h3>
         <article class="film">
-            <h4>Wild Horse Nine</h4>
+            <h4><span>Wild Horse Nine</span><span class="from">ab&nbsp;12.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/wild-horse-nine.webp" alt="Wild Horse Nine" loading="lazy">
             <p class="credits">Ein Film von Martin McDonagh<br>GB/US/CL 2026, 118 Min., engl. OmU</p>
@@ -144,15 +246,15 @@
     <section class="start">
         <h3>Ab Do. 19.11</h3>
         <article class="film">
-            <h4>Butterfly – Rückkehr nach Gran Canaria</h4>
+            <h4><span>Butterfly – Rückkehr nach Gran Canaria</span><span class="from">ab&nbsp;19.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/butterfly-rueckkehr-nach-gran-canaria.webp" alt="Butterfly – Rückkehr nach Gran Canaria" loading="lazy">
             <p class="credits">Ein Film von Itonje Søimer Guttormsen<br>NO/UK/SE/DE 2026, 116 Min., Norwegisch, Englisch, Spanisch, Deutsch OmU</p>
-            <p>Zwei Halbschwestern (Renate Reinsve, Helene Bjørneby) treffen nach 25 Jahren in Gran Canaria wieder aufeinander, wo sie in einem All-inclusive-Resort aufgewachsen sind. Nach dem Tod ihrer esoterischen Mutter sind die unterschiedlichen Frauen gezwungen, sich mit ihrer gemeinsamen Vergangenheit auseinanderzusetzen.</p>
+            <p>Zwei Halbschwestern (Renate Reinsve, Helene Bjørneby) treffen nach 25 Jahren auf Gran Canaria wieder aufeinander, wo sie in einem All-inclusive-Resort aufgewachsen sind. Nach dem Tod ihrer esoterischen Mutter sind die unterschiedlichen Frauen gezwungen, sich mit ihrer gemeinsamen Vergangenheit auseinanderzusetzen.</p>
             </div>
         </article>
         <article class="film">
-            <h4>Wiener Blues – The Loneliest Man in Town</h4>
+            <h4><span>Wiener Blues – The Loneliest Man in Town</span><span class="from">ab&nbsp;19.11.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/wiener-blues-the-loneliest-man-in-town.webp" alt="Wiener Blues – The Loneliest Man in Town" loading="lazy">
             <p class="credits">Ein Film von Tizza Covi und Rainer Frimmel<br>AT 2026, 86 Min., Deutsch</p>
@@ -164,11 +266,11 @@
     <section class="start">
         <h3>Ab Do. 3.12</h3>
         <article class="film">
-            <h4>Parallele Leben</h4>
+            <h4><span>Parallele Leben</span><span class="from">ab&nbsp;3.12.26</span></h4>
             <div class="info">
             <img src="../assets/images/films/parallele-leben.webp" alt="Parallele Leben" loading="lazy">
             <p class="credits">Ein Film von Asghar Farhadi<br>FR/BE/IT 2026, 139 Min., französische OmU</p>
-            <p>Eine Schriftstellerin beobachtet mit einem Fernrohr, was in der Wohnung gegenüber geschieht, in der zwei Brüder und eine Mitarbeiterin in einem Film-Tonstudio agieren. Als sie einen Helfer aufgedrängt bekommt, gerät auch dieser in der Bann des Geschehens und gibt sich bei der Frau von gegenüber als Schriftsteller aus, indem er Kostproben seiner Chefin als sein Werk ausgibt. …</p>
+            <p>Eine Schriftstellerin beobachtet mit einem Fernrohr, was in der Wohnung gegenüber geschieht, in der zwei Brüder und eine Mitarbeiterin in einem Film-Tonstudio agieren. Als sie einen Helfer aufgedrängt bekommt, gerät auch dieser in den Bann des Geschehens und gibt sich bei der Frau von gegenüber als Schriftsteller aus, indem er Kostproben seiner Chefin als sein Werk ausgibt. …</p>
             </div>
         </article>
     </section>
@@ -177,12 +279,9 @@
 <footer class="site-footer text">
     <a href="index.html"><img src="../assets/images/logo_fsk_kino.png" alt="fsk Kino" width="200"></a>
     <p>Segitzdamm 2<br>10969 Berlin<br>Deutschland</p>
-    <p>Tel: <a href="tel:+49306142464">030 6142464</a><br>Vorbestellungen tgl. 12–22 Uhr</p>
-    <p>Fax: 030 6159185</p>
-    <p>E-Mail: <a href="mailto:post@fsk-kino.de">post@fsk-kino.de</a></p>
-    <p><a href="http://www.europa-cinemas.org/">Europa Cinemas</a> · <a href="https://mastodon.berlin/@fskkino">Mastodon</a></p>
-    <p><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a><br>© 2026 fsk Kino &amp; Peripher Filmverleih GmbH</p>
-    <p><a href="kino.html#newsletter">Zum Newsletter!</a></p>
+    <p>Tel: <a href="tel:+49306142464">030 6142464</a><br>Vorbestellungen tgl. 12–22 Uhr<br>Fax: 030 6159185<br>E-Mail: <a href="mailto:post@fsk-kino.de">post@fsk-kino.de</a></p>
+    <p><a href="kino.html#newsletter">Zum Newsletter!</a><br><a href="http://www.europa-cinemas.org/">Europa Cinemas</a><br><a href="https://mastodon.berlin/@fskkino">Mastodon</a></p>
+    <p><a href="datenschutz.html">Datenschutz</a><br><a href="impressum.html">Impressum</a><br>© 2026 fsk Kino &amp; Peripher Filmverleih GmbH</p>
 </footer>
 
 </body>

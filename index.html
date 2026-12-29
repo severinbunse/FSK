@@ -3,47 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FSK Versions</title>
+<title>FSK Versionen</title>
 <style>
-html, body {
-	height: 100%;
-	margin: 0;
-}
 body {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	font-family: Arial, Helvetica, sans-serif;
-	font-size: 24px;
-	text-align: center;
-}
-ul {
+	min-height: 100vh;
 	margin: 0;
-	padding: 0;
-	list-style: none;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 16px;
+}
+body > * {
+	max-width: 40em;
+	width: calc(100% - 2em);
 }
 a {
-	text-decoration: none;
+	font-size: 21px;
+	color: #0000ee;
 }
-li:not(:last-child) {
-	margin-bottom: 0.5em;
+ul {
+	padding-left: 0;
+	list-style: none;
+}
+li {
+	margin-bottom: 1.5em;
+}
+.note {
+	width: auto;
+	text-align: left;
+	margin-bottom: 3em;
+}
+.date {
+	color: #888;
+}
+img {
+	display: block;
+	margin-top: 0.5em;
+	border: 1px solid #ccc;
+}
+@media (min-width: 900px) {
+	a {
+		font-size: 24px;
+	}
+	body > * {
+		max-width: 1040px;
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 40px;
+	}
+	img {
+		width: 100%;
+		height: auto;
+	}
 }
 </style>
 </head>
 <body>
+<p class="note"><span class="date">Zuletzt aktualisiert: 22.12.2026</span><br><br>Liebes FSK-Team,<br><br>mit ein bisschen Verspätung hier die drei aktuellen Versionen für die Website. Alle drei haben jetzt eine provisorische Desktop-Version. Einzelne Elemente lassen sich natürlich auch kombinieren.<br><br>Liebe Grüße<br>Severin</p>
+
 <ul>
-<li><a href="v10/index.html" target="_blank" rel="noopener">1 · Grazie Films</a></li>
-<li><a href="v11/index.html" target="_blank" rel="noopener">2 · Grazie Films, Kopie</a></li>
-<li><a href="v12/index.html" target="_blank" rel="noopener">3 · Grazie Films, Kopie 2</a></li>
-<li><a href="v13/index.html" target="_blank" rel="noopener">4 · Grazie Films, Kopie 3</a></li>
-<li><a href="v14/index.html" target="_blank" rel="noopener">5 · Schwarz auf Weiss, Kinositze</a></li>
-<li><a href="v15/index.html" target="_blank" rel="noopener">5b · Weiss auf Schwarz, Kinositze</a></li>
-<li><a href="v16/index.html" target="_blank" rel="noopener">5c · Alles Schwarz, Kinositze</a></li>
-<li><a href="v17/index.html" target="_blank" rel="noopener">5d · Blau auf Schwarz, Kinositze</a></li>
-<li><a href="v4/index.html" target="_blank" rel="noopener">6 · Weiss auf Blau, Menu Button</a></li>
-<li><a href="v5/index.html" target="_blank" rel="noopener">7 · Weiss auf Blau, Kinositze</a></li>
-<li><a href="v6/index.html" target="_blank" rel="noopener">8 · Rot auf Weiss, Kinositze</a></li>
-<li><a href="v7/index.html" target="_blank" rel="noopener">9 · Blau auf Schwarz, Kinositze</a></li>
+	<li>
+		<a href="v17/index.html" target="_blank" rel="noopener">Version 1</a>
+		<a href="v17/index.html" target="_blank" rel="noopener"><img src="previews/silhouette.png" alt="" width="320" height="200"></a>
+	</li>
+	<li>
+		<a href="v6/index.html" target="_blank" rel="noopener">Version 2</a>
+		<a href="v6/index.html" target="_blank" rel="noopener"><img src="previews/roter-abspann.png" alt="" width="320" height="200"></a>
+	</li>
+	<li>
+		<a href="v4/index.html" target="_blank" rel="noopener">Version 3</a>
+		<a href="v4/index.html" target="_blank" rel="noopener"><img src="previews/weiss-auf-blau.png" alt="" width="320" height="200"></a>
+	</li>
 </ul>
 </body>
 </html>
