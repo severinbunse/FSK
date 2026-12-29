@@ -358,9 +358,10 @@ h1.screen {
     white-space: nowrap;
 }
 
-/* on each page, its own seat reads Home */
+/* on each page, its own seat reads Home, in italics and white */
 .seats a.home {
     font-style: italic;
+    color: white;
 }
 
 /* --- seats that open things (class="opens") ---
@@ -398,9 +399,10 @@ h1.screen {
     cursor: pointer;
 }
 
-/* the open one is in italics, like the Home seat */
+/* the open one is in italics and white, like the Home seat */
 .opens .seat.open button {
     font-style: italic;
+    color: white;
 }
 
 /* an open section is made whole rows tall by seats.js, so the seats after it
